@@ -22,7 +22,7 @@ public class LPN_INVENTORY_DCJ_Service {
         return repository.findAll();
     }
     public List<InventoryViewDto> getInventoryView() {
-        return inventoryViewRepository.fetchInventoryView();
+        return inventoryViewRepository.getInventoryView();
     }
 
 }
