@@ -15,9 +15,9 @@ public class InventoryViewRepositoryImpl implements InventoryViewRepository   {
     private EntityManager entityManager;
 
     @Override
-    public List<InventoryViewDto> getInventoryView() {
+    public List<InventoryViewDto> getInventoryView(String lpn, String lotNumber, Integer quantity, String item) {
 
-        String sql = """
+        StringBuilder sql = new StringBuilder("""
             SELECT 
                 a.lpn,
                 a.lot_number,
@@ -36,10 +36,22 @@ public class InventoryViewRepositoryImpl implements InventoryViewRepository   {
             WHERE NOT EXISTS (
                 SELECT 1 FROM shipped_lpns_dcj aa WHERE aa.lpn = a.lpn
             )
-        """;
+        """);
+        if(lpn!=null) sql.append(" AND a.lpn = :lpn");
+        if (lotNumber != null) sql.append(" AND a.lot_number = :lotNumber");
+        if (quantity != null) sql.append(" AND a.quantity = :quantity");
+        if (item != null) sql.append(" AND a.item = :item");
+
+        var query = entityManager.createNativeQuery(sql.toString());
+
+        if (lpn != null) query.setParameter("lpn", lpn);
+        if (lotNumber != null) query.setParameter("lotNumber", lotNumber);
+        if (quantity != null) query.setParameter("quantity", quantity);
+        if (item != null) query.setParameter("item", item);
+
 
         @SuppressWarnings("unchecked")
-        List<Object[]> rows = entityManager.createNativeQuery(sql).getResultList();
+        List<Object[]> rows = query.getResultList();
        return  rows.stream().map(row -> new InventoryViewDto(
                 (String) row[0],
                 (String) row[1],

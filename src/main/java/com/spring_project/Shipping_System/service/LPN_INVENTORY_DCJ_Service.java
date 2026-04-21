@@ -21,8 +21,8 @@ public class LPN_INVENTORY_DCJ_Service {
     public List<LPN_INVENTORY_DCJ> getAllInventory() {
         return repository.findAll();
     }
-    public List<InventoryViewDto> getInventoryView() {
-        return inventoryViewRepository.getInventoryView();
+    public List<InventoryViewDto> getInventoryView(String lpn, String lotNumber, Integer quantity, String item) {
+        return inventoryViewRepository.getInventoryView(lpn,lotNumber,quantity,item);
     }
 
 }

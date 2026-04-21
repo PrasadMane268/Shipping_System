@@ -5,7 +5,7 @@ import com.spring_project.Shipping_System.dto.InventoryViewDto;
 import java.util.List;
 
 public interface InventoryViewRepository {
-    List<InventoryViewDto> getInventoryView();
+    List<InventoryViewDto> getInventoryView(String lpn, String lotNumber, Integer quantity, String item);
 }
 
 
