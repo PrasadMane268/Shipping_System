@@ -35,7 +35,7 @@ public class InventoryControllerTest {
                 BigDecimal.valueOf(100), "Y"
         );
 
-        Mockito.when(lpnInventoryDcjService.getInventoryView()).thenReturn(List.of(dto));
+        Mockito.when(lpnInventoryDcjService.getInventoryView("LPN123",null,null,null)).thenReturn(List.of(dto));
 
         mockMvc.perform(get("/Shipping_System/Inventory"))
                 .andExpect(status().isOk())

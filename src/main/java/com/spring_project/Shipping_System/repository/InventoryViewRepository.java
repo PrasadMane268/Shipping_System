@@ -7,5 +7,3 @@ import java.util.List;
 public interface InventoryViewRepository {
     List<InventoryViewDto> getInventoryView(String lpn, String lotNumber, Integer quantity, String item);
 }
-
-
