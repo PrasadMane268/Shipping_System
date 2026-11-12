@@ -15,7 +15,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "LPN_PACK_")
+@Table(name = "LPN_PACK_DETAILS_DCJ")
 public class LPN_PACK_DETAILS_DCJ {
 
     @EmbeddedId
