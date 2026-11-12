@@ -25,8 +25,8 @@ public class PackUnPackController {
     public ResponseEntity<ApiResponse<?>> createMasterLPN()
     {
         String MasterLPN= lpnPackDetailsService.createMasterLPN();
-
         return ResponseEntity.ok(new ApiResponse<>(Boolean.TRUE,"MASTER-LPN-Created Successfully1",MasterLPN));
+
     }
 
 
