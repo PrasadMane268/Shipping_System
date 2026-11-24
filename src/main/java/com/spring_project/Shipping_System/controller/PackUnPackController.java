@@ -8,6 +8,7 @@ import com.spring_project.Shipping_System.service.LPN_PACK_DETAILS_SERVICE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -29,5 +30,12 @@ public class PackUnPackController {
 
     }
 
-
+    @PostMapping("/ScanInnerLPN")
+    public ResponseEntity<ApiResponse<?>> scanInnerLPN(
+            @RequestParam() String MasterLPN, @RequestParam() String LPN,
+            @RequestParam() String Urgent, @RequestParam() String IsFullBox   )
+    {
+         lpnPackDetailsService.validation(LPN,MasterLPN,Urgent,IsFullBox);
+         return null;
+    }
 }
