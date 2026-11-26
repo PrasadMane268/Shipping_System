@@ -67,7 +67,7 @@ public class LPN_PACK_DETAILS_SERVICE {
        Object[] obj2New=(Object[]) obj2[0];
 
         OuterLpn_strat=obj2New[0].toString() ;
-        OuterLpn_urgent=obj2New[1].toString();
+        OuterLpn_urgent=obj2New[2].toString();
        }
        System.out.println("OuterLpn_strat"+ OuterLpn_strat );
        System.out.println("OuterLpn_urgent"+OuterLpn_urgent);
@@ -95,6 +95,21 @@ public class LPN_PACK_DETAILS_SERVICE {
                }
            System.out.println("Validation2 Passed-Adding this LPN");
        }
+       //validation 3
+       if (  lpnPackDetailsRepository.CheckIfLPNisAlreadyPacked(lpn)>0)
+       {
+           LPN_PACK_DETAILS_DCJ lpnPackDetailsDcj=new LPN_PACK_DETAILS_DCJ();
+           LpnPackDetailsId lpnPackDetailsId=new LpnPackDetailsId(lpn,MasterLpn );
+           lpnPackDetailsDcj.setId(lpnPackDetailsId);
+
+           lpnPackDetailsRepository.save(lpnPackDetailsDcj);
+           System.out.println("LPN has been added sucessfully");
+
+
+
+       }
+           else
+               throw new RuntimeException("LPN Not Exist or Already Packed");
 
 
    }

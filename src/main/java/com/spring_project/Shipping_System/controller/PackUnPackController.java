@@ -36,6 +36,6 @@ public class PackUnPackController {
             @RequestParam() String Urgent, @RequestParam() String IsFullBox   )
     {
          lpnPackDetailsService.validation(LPN,MasterLPN,Urgent,IsFullBox);
-         return null;
+         return ResponseEntity.ok(new ApiResponse<>(Boolean.TRUE,  "LPN added Sucessfully",""+MasterLPN+""+LPN));
     }
 }

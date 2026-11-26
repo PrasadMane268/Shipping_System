@@ -15,4 +15,9 @@ public interface LPN_PACK_DETAILS_Repository  extends JpaRepository<LPN_PACK_DET
     @Query(value = "select distinct decode(a.lic_type,'JP_STRAT','Y','N') strat," +
             "is_full_box,urgent from lpn_inventory_dcj a,lpn_pack_details_dcj b where a.lpn = b.lpn and b.outer_lpn=:OUTER_LPN", nativeQuery = true )
     Object[] getScannedMAsterLpnInformation(@Param("OUTER_LPN") String OUTER_LPN);
+
+
+    @Query( value = "select count(*) from lpn_inventory_dcj a where a.lpn=:LPN and not exists ( select 1 from lpn_pack_details_dcj b where " +
+            "a.lpn=b.lpn)", nativeQuery = true)
+    int CheckIfLPNisAlreadyPacked(@Param("LPN") String LPN);
 }
