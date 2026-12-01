@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/Shipping_System")
+@RequestMapping("/Shipping_System/Inventory")
 public class InventoryController {
 
     private final LPN_INVENTORY_DCJ_Service service;
@@ -19,12 +19,12 @@ public class InventoryController {
         this.service = service;
     }
 
-    @GetMapping("/Inventory/view")
+    @GetMapping("/view")
     public List<InventoryViewDto> getInventory() {
         return service.getInventoryView(null,null,null,null);
     }
 
-    @GetMapping("/Inventory/search")
+    @GetMapping("/search")
     public List<InventoryViewDto> getInventory(
             @RequestParam(required = false) String lpn,@RequestParam(required = false) String lotNumber,
             @RequestParam(required = false) Integer quantity,@RequestParam(required = false) String item

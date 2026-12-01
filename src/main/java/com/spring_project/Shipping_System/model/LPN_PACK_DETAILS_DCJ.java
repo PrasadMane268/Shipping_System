@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Data
@@ -22,13 +23,13 @@ public class LPN_PACK_DETAILS_DCJ {
     private LpnPackDetailsId Id;
 
     @Column(name = "CREATION_DATE")
-    private Date creationDate;
+    private LocalDate creationDate;
 
     @Column(name = "CREATED_BY")
     private String createdBy;
 
     @Column(name = "LAST_UPDATE_DATE")
-    private Date lastUpdateDate;
+    private LocalDate lastUpdateDate;
 
     @Column(name = "LAST_UPDATED_BY")
     private String lastUpdatedBy;

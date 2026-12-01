@@ -2,14 +2,20 @@ package com.spring_project.Shipping_System.service;
 
 
 import com.spring_project.Shipping_System.dto.ScannedLPNInfoDto;
+import com.spring_project.Shipping_System.model.LPN_OUTER_DETAILS_DCJ;
 import com.spring_project.Shipping_System.model.LPN_PACK_DETAILS_DCJ;
 import com.spring_project.Shipping_System.model.LpnPackDetailsId;
 import com.spring_project.Shipping_System.repository.LPN_INVENTORY_DCJ_Repository;
+import com.spring_project.Shipping_System.repository.LPN_OUTER_DETAILS_Repository;
 import com.spring_project.Shipping_System.repository.LPN_PACK_DETAILS_Repository;
 import org.hibernate.annotations.SecondaryRow;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -17,23 +23,43 @@ public class LPN_PACK_DETAILS_SERVICE {
 
     private final LPN_PACK_DETAILS_Repository lpnPackDetailsRepository;
     private final LPN_INVENTORY_DCJ_Repository lpnInventoryDcjRepository;
+    private final  LPN_OUTER_DETAILS_Repository lpnOuterDetailsRepository;
 
-    public LPN_PACK_DETAILS_SERVICE(LPN_PACK_DETAILS_Repository lpnPackDetailsRepository, LPN_INVENTORY_DCJ_Repository lpnInventoryDcjRepository)
+    public LPN_PACK_DETAILS_SERVICE(LPN_PACK_DETAILS_Repository lpnPackDetailsRepository, LPN_INVENTORY_DCJ_Repository lpnInventoryDcjRepository, LPN_OUTER_DETAILS_Repository lpnOuterDetailsRepository)
     {
         this.lpnPackDetailsRepository=lpnPackDetailsRepository;
         this.lpnInventoryDcjRepository = lpnInventoryDcjRepository;
+        this.lpnOuterDetailsRepository = lpnOuterDetailsRepository;
     }
 
+    @Transactional
    public String createMasterLPN()
    {
-
+      // saving entity for LPN_PACK_DETAILS_DCJ
        String MasterLpn=lpnPackDetailsRepository.generateMasterLPN();
+       /*
+
 
        LPN_PACK_DETAILS_DCJ entity=new LPN_PACK_DETAILS_DCJ(); //Table Entity Creation
        LpnPackDetailsId id=new LpnPackDetailsId();             // Composite key creation
        id.setOuterLpn(MasterLpn);                              // for now lpn=null masterLpn= value
        entity.setId(id);                                       //setting Id to entity
+       entity.setCreationDate(LocalDate.now() );
        lpnPackDetailsRepository.save(entity);
+
+        */
+
+      //SAVING ENTITY FOR LPN_OUTER_DETAILS_DCJ
+
+       LPN_OUTER_DETAILS_DCJ lpnOuterDetailsDcj_entity=new LPN_OUTER_DETAILS_DCJ();
+       lpnOuterDetailsDcj_entity.setOuter_LPN(MasterLpn);
+       lpnOuterDetailsDcj_entity.setIsPacked(null);
+       lpnOuterDetailsDcj_entity.setCreatedBy("USER");
+       lpnOuterDetailsDcj_entity.setCREATION_DATE(LocalDate.now());
+       lpnOuterDetailsDcj_entity.setLastUpdatedBy(null);
+       lpnOuterDetailsDcj_entity.setLAST_UPDATE_DATE(null);
+
+       lpnOuterDetailsRepository.save(lpnOuterDetailsDcj_entity);
        return MasterLpn;
    }
 
@@ -103,10 +129,7 @@ public class LPN_PACK_DETAILS_SERVICE {
            lpnPackDetailsDcj.setId(lpnPackDetailsId);
 
            lpnPackDetailsRepository.save(lpnPackDetailsDcj);
-           System.out.println("LPN has been added sucessfully");
-
-
-
+           System.out.println("LPN has been added successfully");
        }
            else
                throw new RuntimeException("LPN Not Exist or Already Packed");
@@ -149,6 +172,19 @@ public class LPN_PACK_DETAILS_SERVICE {
        return DTO;
    }
 
+   public List<String> getMasterLpnList(String MasterLPN)
+   {
+       return lpnPackDetailsRepository.getMasterLPNList(MasterLPN);
+   }
+
+   @Transactional
+   public String DeleteLPNfromMasterLPN(String MasterLPN,String LPN)
+   {
+       LpnPackDetailsId Key=new LpnPackDetailsId(LPN,MasterLPN);
+       lpnPackDetailsRepository.deleteById(Key);
+       System.out.println("LPN has been Unpacked Successfully");
+       return "LPN has been Unpacked Successfully";
+   }
 
 
 }

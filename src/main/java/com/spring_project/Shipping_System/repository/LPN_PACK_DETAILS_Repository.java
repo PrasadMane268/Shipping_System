@@ -5,6 +5,7 @@ import com.spring_project.Shipping_System.model.LpnPackDetailsId;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import java.util.List;
 
 public interface LPN_PACK_DETAILS_Repository  extends JpaRepository<LPN_PACK_DETAILS_DCJ, LpnPackDetailsId> {
 
@@ -20,4 +21,11 @@ public interface LPN_PACK_DETAILS_Repository  extends JpaRepository<LPN_PACK_DET
     @Query( value = "select count(*) from lpn_inventory_dcj a where a.lpn=:LPN and not exists ( select 1 from lpn_pack_details_dcj b where " +
             "a.lpn=b.lpn)", nativeQuery = true)
     int CheckIfLPNisAlreadyPacked(@Param("LPN") String LPN);
+
+
+    @Query(value="select lpn from lpn_pack_details_dcj where outer_lpn=:OUTER_LPN",nativeQuery = true)
+    List<String> getMasterLPNList( @Param("OUTER_LPN") String OUTER_LPN );
+
+
+
 }
