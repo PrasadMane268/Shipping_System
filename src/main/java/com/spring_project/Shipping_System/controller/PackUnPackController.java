@@ -11,23 +11,18 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/Shipping_System/Pack-UnPack")
-public class PackUnPackController {
-
-
+public class PackUnPackController
+{
     private final LPN_PACK_DETAILS_SERVICE lpnPackDetailsService;
-
     public PackUnPackController(LPN_PACK_DETAILS_SERVICE lpnPackDetailsService) {
         this.lpnPackDetailsService = lpnPackDetailsService;
     }
-
     @PostMapping("/CreateMasterLPN")
     public ResponseEntity<ApiResponse<?>> createMasterLPN()
     {
         String MasterLPN= lpnPackDetailsService.createMasterLPN();
         return ResponseEntity.ok(new ApiResponse<>(Boolean.TRUE,"MASTER-LPN-Created Successfully1",MasterLPN));
-
     }
-
     @PostMapping("/ScanInnerLPN")
     public ResponseEntity<ApiResponse<?>> scanInnerLPN(
             @RequestParam() String MasterLPN, @RequestParam() String LPN,
@@ -36,18 +31,17 @@ public class PackUnPackController {
          lpnPackDetailsService.validation(LPN,MasterLPN,Urgent,IsFullBox);
          return ResponseEntity.ok(new ApiResponse<>(Boolean.TRUE,  "LPN added Successfully",""+MasterLPN+""+LPN));
     }
-
     @GetMapping("/MasterLPN")
     public ResponseEntity<ApiResponse<?>> GetLPNList( @RequestParam() String MasterLPN)
     {
        return ResponseEntity.ok(new ApiResponse<>(Boolean.TRUE,"List of LPNs", lpnPackDetailsService.getMasterLpnList(MasterLPN)));
     }
-
     @DeleteMapping("/DeleteLPN/MasterLPN/{masterlpn}/LPN/{lpn}")
     public ResponseEntity< ApiResponse<?>> deleteLPN(  @PathVariable String masterlpn, @PathVariable String lpn   )
     {
         lpnPackDetailsService.DeleteLPNfromMasterLPN(masterlpn,lpn);
        return ResponseEntity.ok( new ApiResponse<>(Boolean.TRUE, "LPN is removed", masterlpn+" "+lpn ) );
     }
+
 
 }
